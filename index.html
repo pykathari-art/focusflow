@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusFlow</title>
+<style>
+body { margin: 0; }
+button:focus-visible { outline: 2px solid #2b6cff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 20px 20px 32px; display: flex; flex-direction: column; align-items: center; background: #ffffff; color: #0a0a0a; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif">
+
+<svg id="art-defs" width="0" height="0" aria-hidden="true" style="position: absolute">
+<defs>
+<radialGradient id="sh"><stop offset="0" stop-color="#000000" stop-opacity="0.22"></stop><stop offset="1" stop-color="#000000" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="tom" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8b68"></stop><stop offset="0.45" stop-color="#e2321c"></stop><stop offset="1" stop-color="#8f150b"></stop></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"></stop><stop offset="0.5" stop-color="#b9bcc0"></stop><stop offset="1" stop-color="#6f7378"></stop></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"></stop><stop offset="0.18" stop-color="#c9cdd2"></stop><stop offset="0.45" stop-color="#f7f8f9"></stop><stop offset="0.7" stop-color="#9aa0a7"></stop><stop offset="1" stop-color="#5c6168"></stop></linearGradient>
+<radialGradient id="st1" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#cfc8bb"></stop><stop offset="1" stop-color="#5d574e"></stop></radialGradient>
+<radialGradient id="st2" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#a9aaa8"></stop><stop offset="1" stop-color="#4a4c4d"></stop></radialGradient>
+<radialGradient id="st3" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#e4ddd0"></stop><stop offset="1" stop-color="#8a7f6e"></stop></radialGradient>
+
+<g id="tomato-body">
+<ellipse cx="200" cy="196" rx="140" ry="122" fill="url(#tom)"></ellipse>
+<ellipse cx="142" cy="132" rx="40" ry="22" fill="#ffffff" opacity="0.26" transform="rotate(-32 142 132)"></ellipse>
+<path d="M60 196A140 30 0 0 0 340 196" fill="none" stroke="#6d1007" stroke-width="3"></path>
+<path d="M62 199.5A138 30 0 0 0 338 199.5" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.28"></path>
+<path d="M200 80C180 68 148 72 126 94c34-4 46 4 52 16 6-14 14-18 22-18 8 8 16 22 40 26-6-14-12-22-16-26 18-4 36-2 54 8-14-26-48-32-78-20z" fill="#3c7a2a"></path>
+<path d="M199 84c-3-22 5-36 22-44" fill="none" stroke="#4f9036" stroke-width="10" stroke-linecap="round"></path>
+</g>
+
+<g id="curl">
+<path d="M0 15L-26-4Q-24-13-17-12Q-15-21-7-18Q-2-26 5-20Q13-25 16-17Q25-17 25-7Z" fill="#ecca9c"></path>
+<path d="M0 15L-17-12M0 15L-7-18M0 15L5-20M0 15L16-17" stroke="#bd8c58" stroke-width="1" fill="none"></path>
+<path d="M-26-4Q-24-13-17-12Q-15-21-7-18Q-2-26 5-20Q13-25 16-17Q25-17 25-7" stroke="#f2b51d" stroke-width="4" stroke-linejoin="round" fill="none"></path>
+</g>
+
+<g id="ob-tomato">
+<ellipse cx="200" cy="328" rx="140" ry="16" fill="url(#sh)"></ellipse>
+<use href="#tomato-body"></use>
+<path d="M192 211h16l-8 14z" fill="#ffffff"></path>
+<path data-bind-d="{{ homeTicks }}" stroke="#ffffff" stroke-width="2" fill="none"></path>
+<g fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">
+<g data-bind-transform="{{ h0 }}" data-bind-opacity="{{ h0o }}"><text>0</text></g><g data-bind-transform="{{ h1 }}" data-bind-opacity="{{ h1o }}"><text>5</text></g><g data-bind-transform="{{ h2 }}" data-bind-opacity="{{ h2o }}"><text>10</text></g><g data-bind-transform="{{ h3 }}" data-bind-opacity="{{ h3o }}"><text>15</text></g><g data-bind-transform="{{ h4 }}" data-bind-opacity="{{ h4o }}"><text>20</text></g><g data-bind-transform="{{ h5 }}" data-bind-opacity="{{ h5o }}"><text>25</text></g><g data-bind-transform="{{ h6 }}" data-bind-opacity="{{ h6o }}"><text>30</text></g><g data-bind-transform="{{ h7 }}" data-bind-opacity="{{ h7o }}"><text>35</text></g><g data-bind-transform="{{ h8 }}" data-bind-opacity="{{ h8o }}"><text>40</text></g><g data-bind-transform="{{ h9 }}" data-bind-opacity="{{ h9o }}"><text>45</text></g><g data-bind-transform="{{ h10 }}" data-bind-opacity="{{ h10o }}"><text>50</text></g><g data-bind-transform="{{ h11 }}" data-bind-opacity="{{ h11o }}"><text>55</text></g>
+</g>
+</g>
+
+<g id="ob-pencil">
+<ellipse cx="200" cy="328" rx="140" ry="12" fill="url(#sh)"></ellipse>
+<g transform="rotate(-32 200 180)"><use href="#pencil-body"></use></g>
+</g>
+
+<g id="pencil-body">
+<path d="M296 157L356 172V188L296 203Z" fill="#e7c094"></path>
+<path d="M356 172L380 180L356 188Z" fill="#2a2a2a"></path>
+<path d="M104 157H300Q312 164.5 300 172Q312 180 300 188Q312 195.5 300 203H104Z" fill="#f2b51d"></path>
+<path d="M104 157H300Q312 164.5 300 172H104Z" fill="#fbcf52"></path>
+<path d="M104 188H300Q312 195.5 300 203H104Z" fill="#cd8f07"></path>
+<rect x="68" y="155" width="38" height="50" fill="url(#metal)"></rect>
+<path d="M76 155v50M84 155v50M98 155v50" stroke="#73777c" stroke-width="2" fill="none"></path>
+<path d="M68 157H44C28 157 24 168 24 180s4 23 20 23h24z" fill="#e98b86"></path>
+</g>
+
+<g id="ob-stones">
+<ellipse cx="200" cy="318" rx="160" ry="18" fill="url(#sh)"></ellipse>
+<path d="M72 276c-2-32 56-48 132-46 82 2 128 20 124 48-4 28-60 40-132 38-76-2-122-12-124-40z" fill="url(#st1)"></path>
+<path d="M96 214c0-26 46-42 104-38 56 4 90 16 86 38-4 26-54 36-106 34-52-2-84-12-84-34z" fill="url(#st2)"></path>
+<path d="M140 160c4-22 36-32 76-30 44 4 70 16 66 34-4 20-38 28-78 26-40-2-66-10-64-30z" fill="url(#st3)"></path>
+<path d="M154 118c2-18 24-26 46-24 30 2 48 12 44 26-4 16-24 22-50 20s-42-8-40-22z" fill="url(#st2)"></path>
+</g>
+</defs>
+</svg>
+
+<header style="width: 100%; max-width: 1120px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 0.2em">FOCUSFLOW</div>
+<button type="button" data-click="start" style="height: 44px; padding: 0 20px; border: 1px solid #0a0a0a; border-radius: 999px; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 14px; cursor: pointer">Start Focusing</button>
+</header>
+
+<!-- HEADLINE: change the words between <h1> and </h1> -->
+<h1 style="margin: 36px 0 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.1; letter-spacing: -0.03em; text-align: center">Study the way great minds worked.</h1>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.5; color: #555555; text-align: center">Pick a method, put your phone down and finish one session.</p>
+
+<button id="ff-home" type="button" data-click="start" aria-label="Start a focus session with the selected method" data-bind-style="display: block; position: relative; width: 100%; max-width: 560px; height: 360px; margin-top: 8px; padding: 0; border: none; background: transparent; cursor: pointer; opacity: {{ homeO }}">
+<span data-bind-style="display: block; position: absolute; inset: 0; opacity: {{ o0 }}; transform: {{ t0 }}; transition: opacity 600ms ease, transform 600ms ease"><svg width="100%" height="100%" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-tomato"></use></svg></span>
+<span data-bind-style="display: block; position: absolute; inset: 0; opacity: {{ o1 }}; transform: {{ t1 }}; transition: opacity 600ms ease, transform 600ms ease"><svg width="100%" height="100%" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-pencil"></use></svg></span>
+<span data-bind-style="display: block; position: absolute; inset: 0; opacity: {{ o2 }}; transform: {{ t2 }}; transition: opacity 600ms ease, transform 600ms ease"><svg width="100%" height="100%" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-stones"></use></svg></span>
+</button>
+
+<section style="position: relative; z-index: 1; width: 100%; max-width: 520px; box-sizing: border-box; margin-top: -88px; padding: 24px; border-radius: 24px; background: rgba(255,255,255,0.5); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid rgba(10,10,10,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.1)">
+
+<div data-bind-style="display: grid; grid-template-rows: {{ g0 }}; opacity: {{ o0 }}; visibility: {{ v0 }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms">
+<div style="min-height: 0; overflow: hidden">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em">Pomodoro</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #333333">Francesco Cirillo · 25 minutes on, 5 off</p>
+<div data-bind-style="display: grid; grid-template-rows: {{ gp }}; opacity: {{ op }}; visibility: {{ vp }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><p style="margin: 0; padding-top: 14px; font-size: 16px; line-height: 1.55">Set a timer for 25 minutes and work on one thing. Rest for 5. After four rounds, take a longer break.</p></div></div>
+<div data-bind-style="display: grid; grid-template-rows: {{ gc }}; opacity: {{ oc }}; visibility: {{ vc }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(10,10,10,0.18)"><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 8px">WHY IT WORKS</div><p style="margin: 0; font-size: 16px; line-height: 1.55">Cirillo developed this as a university student, using a tomato-shaped kitchen timer. A short, fixed round is easier to start than an endless study session.</p></div></div></div>
+</div>
+</div>
+
+<div data-bind-style="display: grid; grid-template-rows: {{ g1 }}; opacity: {{ o1 }}; visibility: {{ v1 }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms">
+<div style="min-height: 0; overflow: hidden">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em">The Hemingway stop</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #333333">Ernest Hemingway · stop while you know what is next</p>
+<div data-bind-style="display: grid; grid-template-rows: {{ gp }}; opacity: {{ op }}; visibility: {{ vp }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><p style="margin: 0; padding-top: 14px; font-size: 16px; line-height: 1.55">Work until it is going well and you know the next step. Stop there. Begin tomorrow with that step.</p></div></div>
+<div data-bind-style="display: grid; grid-template-rows: {{ gc }}; opacity: {{ oc }}; visibility: {{ vc }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(10,10,10,0.18)"><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 8px">WHY IT WORKS</div><p style="margin: 0; font-size: 16px; line-height: 1.55">Hemingway saw this as a way to avoid running dry. When the next move is already clear, sitting down again is much easier.</p></div></div></div>
+</div>
+</div>
+
+<div data-bind-style="display: grid; grid-template-rows: {{ g2 }}; opacity: {{ o2 }}; visibility: {{ v2 }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms">
+<div style="min-height: 0; overflow: hidden">
+<h2 style="margin: 0; font-size: 28px; letter-spacing: -0.02em">Darwin's blocks</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #333333">Charles Darwin · up to 90 minutes, then a walk</p>
+<div data-bind-style="display: grid; grid-template-rows: {{ gp }}; opacity: {{ op }}; visibility: {{ vp }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><p style="margin: 0; padding-top: 14px; font-size: 16px; line-height: 1.55">Give your hardest subject one focused block. Get up and walk. Come back for another.</p></div></div>
+<div data-bind-style="display: grid; grid-template-rows: {{ gc }}; opacity: {{ oc }}; visibility: {{ vc }}; transition: grid-template-rows 500ms ease, opacity 500ms ease, visibility 500ms"><div style="min-height: 0; overflow: hidden"><div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(10,10,10,0.18)"><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; margin-bottom: 8px">WHY IT WORKS</div><p style="margin: 0; font-size: 16px; line-height: 1.55">Darwin worked in a few short blocks a day and walked a path he called the Sandwalk, counting laps with a pile of flints.</p></div></div></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px">
+<button type="button" data-click="start" style="height: 48px; padding: 0 26px; border: none; border-radius: 999px; background: #0a0a0a; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Start Focusing</button>
+<button type="button" data-click="toggle" style="height: 48px; padding: 0; border: none; background: transparent; color: #0a0a0a; font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer" data-text="toggleLabel"></button>
+</div>
+</section>
+
+<nav aria-label="Focus methods" style="width: 100%; max-width: 520px; margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<button type="button" data-click="pick0" data-bind-style="padding: 0 0 8px; border: none; border-bottom: 2px solid {{ b0 }}; background: transparent; color: #0a0a0a; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg width="72" height="64" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-tomato"></use></svg>
+<span style="font-size: 12px; font-weight: 700">PM-25</span><span style="font-size: 12px; color: #555555">Pomodoro</span>
+</button>
+<button type="button" data-click="pick1" data-bind-style="padding: 0 0 8px; border: none; border-bottom: 2px solid {{ b1 }}; background: transparent; color: #0a0a0a; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg width="72" height="64" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-pencil"></use></svg>
+<span style="font-size: 12px; font-weight: 700">HW-01</span><span style="font-size: 12px; color: #555555">Hemingway</span>
+</button>
+<button type="button" data-click="pick2" data-bind-style="padding: 0 0 8px; border: none; border-bottom: 2px solid {{ b2 }}; background: transparent; color: #0a0a0a; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<svg width="72" height="64" viewBox="0 0 400 360" aria-hidden="true"><use href="#ob-stones"></use></svg>
+<span style="font-size: 12px; font-weight: 700">DW-90</span><span style="font-size: 12px; color: #555555">Darwin</span>
+</button>
+</nav>
+
+<div data-bind-style="position: fixed; inset: 0; z-index: 10; overflow-x: hidden; overflow-y: auto; visibility: {{ focusV }}; color: #ffffff">
+<div data-bind-style="position: fixed; inset: 0; background: #0b0b0b; opacity: {{ bgO }}"></div>
+<div style="position: relative; min-height: 100%; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px">
+
+<div data-bind-style="width: 100%; max-width: 1120px; display: flex; align-items: center; justify-content: space-between; gap: 16px; opacity: {{ uiO }}">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em" data-text="code"></div>
+<button type="button" data-click="openAsk" style="height: 44px; padding: 0 20px; border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-size: 14px; cursor: pointer" data-text="exitLabel"></button>
+</div>
+
+<div style="width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center">
+<div id="ff-slot" style="width: 100%; height: min(340px, 42vh)">
+<div data-bind-style="width: 100%; height: 100%; transform: {{ fly }}">
+<div data-if="is0" style="display: contents">
+<svg id="art-tomato" width="100%" height="100%" viewBox="0 0 400 360" role="img" aria-label="Tomato timer, the dial turns as time passes">
+<ellipse cx="200" cy="328" rx="140" ry="16" fill="url(#sh)" data-bind-opacity="{{ shadowO }}"></ellipse>
+<use href="#tomato-body"></use>
+<path d="M192 211h16l-8 14z" fill="#ffffff"></path>
+<path data-bind-d="{{ focusTicks }}" stroke="#ffffff" stroke-width="2" fill="none"></path>
+<g fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">
+<g data-bind-transform="{{ f0 }}" data-bind-opacity="{{ f0o }}"><text>0</text></g><g data-bind-transform="{{ f1 }}" data-bind-opacity="{{ f1o }}"><text>5</text></g><g data-bind-transform="{{ f2 }}" data-bind-opacity="{{ f2o }}"><text>10</text></g><g data-bind-transform="{{ f3 }}" data-bind-opacity="{{ f3o }}"><text>15</text></g><g data-bind-transform="{{ f4 }}" data-bind-opacity="{{ f4o }}"><text>20</text></g><g data-bind-transform="{{ f5 }}" data-bind-opacity="{{ f5o }}"><text>25</text></g><g data-bind-transform="{{ f6 }}" data-bind-opacity="{{ f6o }}"><text>30</text></g><g data-bind-transform="{{ f7 }}" data-bind-opacity="{{ f7o }}"><text>35</text></g><g data-bind-transform="{{ f8 }}" data-bind-opacity="{{ f8o }}"><text>40</text></g><g data-bind-transform="{{ f9 }}" data-bind-opacity="{{ f9o }}"><text>45</text></g><g data-bind-transform="{{ f10 }}" data-bind-opacity="{{ f10o }}"><text>50</text></g><g data-bind-transform="{{ f11 }}" data-bind-opacity="{{ f11o }}"><text>55</text></g>
+</g>
+</svg>
+</div>
+<div data-if="is1" style="display: contents">
+<svg id="art-pencil" width="100%" height="100%" viewBox="0 0 400 360" role="img" aria-label="Pencil in a sharpener, it gets shorter as time passes" style="overflow: visible">
+<defs><clipPath id="penclip"><rect x="-40" y="-40" data-bind-width="{{ clipW }}" height="440"></rect></clipPath></defs>
+<ellipse cx="200" cy="328" rx="140" ry="12" fill="url(#sh)" data-bind-opacity="{{ shadowO }}"></ellipse>
+<g data-bind-transform="{{ sharpMove }}" data-bind-opacity="{{ sharpO }}">
+<path d="M262 130L346 140Q356 141 356 151V189Q356 199 346 200L262 210Q254 210 254 202V138Q254 130 262 130Z" fill="url(#steel)"></path>
+<ellipse cx="262" cy="170" rx="9" ry="28" fill="#1c1d1f"></ellipse>
+</g>
+<g clip-path="url(#penclip)"><g data-bind-transform="{{ penMove }}"><use href="#pencil-body"></use></g></g>
+<g data-bind-transform="{{ sharpMove }}" data-bind-opacity="{{ sharpO }}">
+<path d="M276 138L338 145V161L276 156Z" fill="url(#metal)" stroke="#5c6168" stroke-width="1"></path>
+<circle cx="318" cy="152" r="6" fill="#d9dce0" stroke="#4a4e54" stroke-width="1.5"></circle>
+<path d="M314 155L322 149" stroke="#4a4e54" stroke-width="1.5"></path>
+<path d="M280 138L334 144" stroke="#2b2d30" stroke-width="2"></path>
+</g>
+<g data-bind-style="transform: {{ k0t }}; transform-origin: {{ k0c }}; transition: {{ k0x }}; opacity: {{ k0o }}"><path data-bind-d="{{ k0d }}" fill="#e2b994"></path><path data-bind-d="{{ k0r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k0g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k0e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k1t }}; transform-origin: {{ k1c }}; transition: {{ k1x }}; opacity: {{ k1o }}"><path data-bind-d="{{ k1d }}" fill="#e2b994"></path><path data-bind-d="{{ k1r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k1g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k1e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k2t }}; transform-origin: {{ k2c }}; transition: {{ k2x }}; opacity: {{ k2o }}"><path data-bind-d="{{ k2d }}" fill="#e2b994"></path><path data-bind-d="{{ k2r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k2g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k2e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k3t }}; transform-origin: {{ k3c }}; transition: {{ k3x }}; opacity: {{ k3o }}"><path data-bind-d="{{ k3d }}" fill="#e2b994"></path><path data-bind-d="{{ k3r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k3g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k3e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k4t }}; transform-origin: {{ k4c }}; transition: {{ k4x }}; opacity: {{ k4o }}"><path data-bind-d="{{ k4d }}" fill="#e2b994"></path><path data-bind-d="{{ k4r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k4g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k4e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k5t }}; transform-origin: {{ k5c }}; transition: {{ k5x }}; opacity: {{ k5o }}"><path data-bind-d="{{ k5d }}" fill="#e2b994"></path><path data-bind-d="{{ k5r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k5g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k5e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-style="transform: {{ k6t }}; transform-origin: {{ k6c }}; transition: {{ k6x }}; opacity: {{ k6o }}"><path data-bind-d="{{ k6d }}" fill="#e2b994"></path><path data-bind-d="{{ k6r }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ k6g }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ k6e }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+<g data-bind-opacity="{{ liveO }}"><path data-bind-d="{{ lived }}" fill="#e2b994"></path><path data-bind-d="{{ liver }}" fill="none" stroke="#b98a63" stroke-width="1"></path><path data-bind-d="{{ liveg }}" fill="#3a3436" stroke="#f2b51d" stroke-width="2"></path><path data-bind-d="{{ livee }}" fill="none" stroke="#f2b51d" stroke-width="3.5" stroke-linejoin="round"></path></g>
+</svg>
+</div>
+<div data-if="is2" style="display: contents">
+<svg id="art-stones" width="100%" height="100%" viewBox="0 0 400 360" role="img" aria-label="Flint stones, one is kicked away every quarter of the session" style="overflow: visible">
+<ellipse cx="200" cy="318" rx="160" ry="18" fill="url(#sh)" data-bind-opacity="{{ shadowO }}"></ellipse>
+<path d="M72 276c-2-32 56-48 132-46 82 2 128 20 124 48-4 28-60 40-132 38-76-2-122-12-124-40z" fill="url(#st1)"></path>
+<g data-bind-style="transform: {{ xA }}; opacity: {{ oA }}; transition: {{ txA }}"><g data-bind-style="transform: {{ yA }}; transition: {{ tyA }}"><g data-bind-style="transform: {{ rA }}; transform-origin: 189px 212px; transition: {{ trA }}"><path d="M96 214c0-26 46-42 104-38 56 4 90 16 86 38-4 26-54 36-106 34-52-2-84-12-84-34z" fill="url(#st2)"></path></g></g></g>
+<g data-bind-style="transform: {{ xB }}; opacity: {{ oB }}; transition: {{ txB }}"><g data-bind-style="transform: {{ yB }}; transition: {{ tyB }}"><g data-bind-style="transform: {{ rB }}; transform-origin: 212px 160px; transition: {{ trB }}"><path d="M140 160c4-22 36-32 76-30 44 4 70 16 66 34-4 20-38 28-78 26-40-2-66-10-64-30z" fill="url(#st3)"></path></g></g></g>
+<g data-bind-style="transform: {{ xC }}; opacity: {{ oC }}; transition: {{ txC }}"><g data-bind-style="transform: {{ yC }}; transition: {{ tyC }}"><g data-bind-style="transform: {{ rC }}; transform-origin: 199px 119px; transition: {{ trC }}"><path d="M154 118c2-18 24-26 46-24 30 2 48 12 44 26-4 16-24 22-50 20s-42-8-40-22z" fill="url(#st2)"></path></g></g></g>
+</svg>
+</div>
+</div>
+</div>
+<div data-bind-style="font-size: clamp(56px, 9vw, 96px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; margin-top: 8px; opacity: {{ uiO }}" data-text="time"></div>
+<p data-bind-style="margin: 16px 0 0; font-size: 17px; line-height: 1.5; text-align: center; color: #d4d4d4; opacity: {{ uiO }}" data-text="status"></p>
+<div data-if="nextReady" style="display: contents"><button type="button" data-click="next" style="height: 48px; margin-top: 16px; padding: 0 26px; border: none; border-radius: 999px; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Start next round</button></div>
+</div>
+
+<div data-bind-style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; opacity: {{ uiO }}">
+<p style="margin: 0; font-size: 14px; color: #a3a3a3">Silence your phone and turn on your computer's Focus setting.</p>
+<!-- DEMO BUTTON: delete the next line before you publish 
+<button type="button" data-click="speed" style="height: 44px; border: none; background: transparent; color: #a3a3a3; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer" data-text="speedLabel"></button>
+</div>
+-->
+</div>
+
+<div data-bind-style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(11,11,11,0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: {{ askO }}; visibility: {{ askV }}; transition: opacity 400ms ease, visibility 400ms">
+<div role="dialog" aria-label="End the session?" style="max-width: 380px; padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); text-align: center">
+<h2 style="margin: 0; font-size: 24px" data-text="askTitle"></h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5">If you started it, you can finish it.</p>
+<p style="margin: 10px 0 22px; font-size: 14px; line-height: 1.55; color: #d4d4d4" data-text="reason"></p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px">
+<button type="button" data-click="keep" style="height: 48px; padding: 0 26px; border: none; border-radius: 999px; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Keep going</button>
+<button type="button" data-click="end" style="height: 48px; border: none; background: transparent; color: #ffffff; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer">End session</button>
+</div>
+</div>
+</div>
+
+<div data-bind-style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(11,11,11,0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: {{ awayO }}; visibility: {{ awayV }}; transition: opacity 400ms ease, visibility 400ms">
+<div role="dialog" aria-label="Welcome back" style="max-width: 380px; padding: 28px; border-radius: 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); text-align: center">
+<h2 style="margin: 0; font-size: 24px">You stepped away.</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.5">The timer kept going. If you started it, you can finish it.</p>
+<p style="margin: 10px 0 22px; font-size: 14px; line-height: 1.55; color: #d4d4d4" data-text="reason"></p>
+<button type="button" data-click="keep" style="height: 48px; padding: 0 26px; border: none; border-radius: 999px; background: #ffffff; color: #0a0a0a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Back to work</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+// ---- A tiny engine: whenever the state changes, update the page ----
+class DCLogic {
+  setState(change) {
+    const next = typeof change === 'function' ? change(this.state) : change;
+    if (!next) return;
+    this.state = Object.assign({}, this.state, next);
+    draw();
+  }
+}
+
+// ---- FocusFlow: what the app remembers and what each action does ----
+class Component extends DCLogic {
+  state = { method: 0, curious: false, focus: false, p: 0, leaving: false, total: 1500, remaining: 1500, ask: false, away: false, fast: false, phase: 'work', round: 1 };
+  flight = { dx: 0, dy: 0, s: 1 };
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.tick(), 100);
+    this.onVisibility = () => {
+      const s = this.state;
+      if (document.hidden) {
+        this.stepped = s.focus && !s.leaving && s.remaining > 0 && s.phase === 'work';
+      } else if (this.stepped) {
+        this.stepped = false;
+        this.tick();
+        this.setState({ away: true, ask: false });
+      }
+    };
+    document.addEventListener('visibilitychange', this.onVisibility);
+  }
+
+  fan(sweep) {
+    const at = (deg, r) => (298 + r * Math.cos(deg * Math.PI / 180)).toFixed(1) + ' ' + (160 + r * Math.sin(deg * Math.PI / 180)).toFixed(1);
+    const from = 20;
+    const end = from + Math.max(1, sweep);
+    let edge = '';
+    let ribs = '';
+    let tooth = 0;
+    for (let a = from; ; a += 8) {
+      const b = Math.min(a, end);
+      edge += (tooth ? 'L' : 'M') + at(b, tooth % 2 ? 29 : 35);
+      if (tooth % 4 === 2) ribs += 'M' + at(b, 9) + 'L' + at(b, 28);
+      tooth++;
+      if (b >= end) break;
+    }
+    let core = 'M' + at(from, 3);
+    for (let a = from; a <= end; a += 20) core += 'L' + at(a, a % 40 === from ? 11 : 7);
+    return { d: 'M' + at(0, 0) + 'L' + edge.slice(1) + 'Z', e: edge, r: ribs || 'M0 0', g: core + 'L' + at(end, 3) + 'Z' };
+  }
+
+  shave(seconds, fast, finished) {
+    this.pieces = this.pieces || [];
+    this.pieces.forEach((k) => { if (k) k.age += 1; });
+    if (!this.snapAt) this.snapAt = 90 + Math.random() * 170;
+    if (!finished) this.length = (this.length || 0) + seconds * (fast ? 130 : 30);
+    if (this.length >= this.snapAt || (finished && this.length > 0)) {
+      const long = Math.min(this.length, this.snapAt);
+      this.count = (this.count || 0) + 1;
+      this.pieces[this.count % 7] = {
+        shape: this.fan(long), cx: 298, cy: 172, age: 0,
+        x: 250 + Math.random() * 104, y: 282 + Math.random() * 20,
+        rot: (Math.random() < 0.5 ? -1 : 1) * (30 + Math.random() * 140)
+      };
+      this.length = 0;
+      this.snapAt = 0;
+    }
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    cancelAnimationFrame(this.frame);
+    document.removeEventListener('visibilitychange', this.onVisibility);
+  }
+
+  tick() {
+    const s = this.state;
+    const now = Date.now();
+    const passed = (now - (this.last || now)) / 1000;
+    this.last = now;
+    if (!s.focus || s.p < 1 || s.leaving) return;
+    const moving = (this.pieces || []).some((k) => k && k.age < 2);
+    if (s.remaining <= 0 && !moving && !this.length) return;
+    if (s.method === 1) this.shave(passed, s.fast, s.remaining <= 0);
+    const left = Math.max(0, s.remaining - passed * (s.fast ? 60 : 1));
+    if (left <= 0 && s.method === 0 && s.phase === 'work') {
+      const rest = s.round % 4 === 0 ? 900 : 300;
+      this.setState({ phase: 'rest', total: rest, remaining: rest, ask: false, away: false });
+      return;
+    }
+    this.setState({ remaining: left });
+  }
+
+  measure() {
+    const home = document.getElementById('ff-home');
+    const slot = document.getElementById('ff-slot');
+    if (!home || !slot) return { dx: 0, dy: 0, s: 1 };
+    const a = home.getBoundingClientRect();
+    const b = slot.getBoundingClientRect();
+    const zoom = slot.offsetWidth ? b.width / slot.offsetWidth : 1;
+    const fit = (r) => Math.min(r.width / 400, r.height / 360);
+    return {
+      dx: (a.left + a.width / 2 - b.left - b.width / 2) / zoom,
+      dy: (a.top + a.height / 2 - b.top - b.height / 2) / zoom,
+      s: fit(a) / fit(b)
+    };
+  }
+
+  animate(to, ms, after) {
+    cancelAnimationFrame(this.frame);
+    const still = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const from = this.state.p;
+    const begin = Date.now();
+    const step = () => {
+      const k = still ? 1 : Math.min(1, (Date.now() - begin) / ms);
+      this.setState({ p: from + (to - from) * k });
+      if (k < 1) this.frame = requestAnimationFrame(step);
+      else if (after) after();
+    };
+    this.frame = requestAnimationFrame(step);
+  }
+
+  leave() {
+    this.flight = this.measure();
+    this.setState({ leaving: true, ask: false, away: false });
+    this.animate(0, 1000, () => this.setState({ focus: false, leaving: false }));
+  }
+
+  dial(minutes, key, out) {
+    const rad = Math.PI / 180;
+    const angle = (m) => ((((m - minutes + 30) % 60) + 60) % 60 - 30) * 6;
+    let ticks = '';
+    for (let m = 0; m < 60; m++) {
+      const a = angle(m);
+      if (Math.abs(a) > 72) continue;
+      const x = 200 + 136 * Math.sin(a * rad);
+      const y = 196 + 30 * Math.cos(a * rad);
+      ticks += 'M' + x.toFixed(1) + ' ' + (y + 6).toFixed(1) + 'v' + (m % 5 ? 6 : 11);
+    }
+    for (let n = 0; n < 12; n++) {
+      const a = angle(n * 5);
+      const c = Math.cos(a * rad);
+      const x = 200 + 134 * Math.sin(a * rad);
+      const y = 196 + 30 * c + 34;
+      const tilt = Math.atan2(-30 * Math.sin(a * rad), 136 * c) / rad;
+      out[key + n] = 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + tilt.toFixed(1) + ') scale(' + Math.max(0.1, c).toFixed(3) + ' 1)';
+      out[key + n + 'o'] = Math.abs(a) > 72 ? 0 : Math.min(1, Math.max(0, (c - 0.3) / 0.35));
+    }
+    return ticks;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const m = s.method;
+    const e = s.p < 0.5 ? 4 * s.p * s.p * s.p : 1 - Math.pow(-2 * s.p + 2, 3) / 2;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const done = s.remaining <= 0;
+    const passed = 1 - s.remaining / s.total;
+    const secs = Math.ceil(s.remaining);
+    const mins = Math.floor((s.total - s.remaining) / 60);
+    const pad = (n) => String(n).padStart(2, '0');
+    const settled = s.focus && s.p >= 1 && !s.leaving;
+    const resting = m === 0 && s.phase === 'rest';
+    const askOpen = s.ask && !done;
+    const awayOpen = s.away && !done;
+    const f = this.flight;
+    const eraser = 16 + 150 * passed;
+
+    const out = {
+      gp: s.curious ? '0fr' : '1fr',
+      op: s.curious ? 0 : 1,
+      vp: s.curious ? 'hidden' : 'inherit',
+      gc: s.curious ? '1fr' : '0fr',
+      oc: s.curious ? 1 : 0,
+      vc: s.curious ? 'inherit' : 'hidden',
+      toggleLabel: s.curious ? 'Back to the method' : 'For the curious',
+      toggle: () => this.setState({ curious: !s.curious }),
+
+      start: () => {
+        if (s.focus) return;
+        const total = [1500, 2700, 5400][m];
+        this.flight = this.measure();
+        this.pieces = [];
+        this.length = 0;
+        this.snapAt = 0;
+        this.setState({ focus: true, p: 0, leaving: false, total: total, remaining: total, ask: false, away: false, fast: false, phase: 'work', round: 1 });
+        this.animate(1, 1700, () => { this.last = Date.now(); });
+      },
+      homeO: s.focus ? 0 : 1,
+      focusV: s.focus ? 'visible' : 'hidden',
+      bgO: clamp(s.p * 1.8),
+      uiO: clamp((s.p - 0.6) / 0.4),
+      shadowO: 1 - e,
+      fly: 'translate(' + (f.dx * (1 - e)) + 'px, ' + (f.dy * (1 - e)) + 'px) scale(' + (f.s + (1 - f.s) * e) + ')',
+
+      code: [resting ? 'PM-25 · REST' : 'PM-25 · ROUND ' + (((s.round - 1) % 4) + 1) + ' OF 4', 'HW-01 · HEMINGWAY', 'DW-90 · DARWIN'][m],
+      nextReady: resting && done,
+      next: () => { this.last = Date.now(); this.setState({ phase: 'work', round: s.round + 1, total: 1500, remaining: 1500 }); },
+      time: done ? 'Done.' : pad(Math.floor(secs / 60)) + ':' + pad(secs % 60),
+      status: (done
+        ? ['Rest is over. Ready for the next round?', 'Before you stop, write down your next step.', 'Block finished. Get up and walk.']
+        : [resting ? (s.total === 900 ? 'Four rounds done. Take a 15 minute rest.' : 'Rest for 5 minutes. Stand up and look away from the screen.') : 'One task until the dial reaches zero.', 'The pencil gets shorter as you work.', 'One flint leaves every quarter of the block.'])[m],
+      reason: [
+        'In Cirillo\'s method a Pomodoro cannot be split. Stop early and it does not count.',
+        'Stopping now is not the Hemingway stop. Reach the point where you know what comes next.',
+        'Darwin\'s walk came between blocks of work. Finish the block, then walk.'
+      ][m],
+
+      clipW: 460 - 158 * e,
+      penMove: 'translate(' + ((eraser - 24) * e) + ' ' + (-10 * e) + ') rotate(' + (-32 * (1 - e)) + ' 200 180)',
+      sharpMove: 'translate(' + (90 * (1 - e)) + ' 0)',
+      sharpO: clamp((e - 0.35) / 0.65),
+
+      exitLabel: done || resting ? 'Back to methods' : 'End session',
+      openAsk: () => { if (done || resting) this.leave(); else this.setState({ ask: true, away: false }); },
+      askTitle: mins < 1 ? 'You have only just started.' : 'You are ' + mins + (mins === 1 ? ' minute in.' : ' minutes in.'),
+      askO: askOpen ? 1 : 0,
+      askV: askOpen ? 'inherit' : 'hidden',
+      awayO: awayOpen ? 1 : 0,
+      awayV: awayOpen ? 'inherit' : 'hidden',
+      keep: () => this.setState({ ask: false, away: false }),
+      end: () => this.leave(),
+
+      speed: () => { this.tick(); this.setState({ fast: !s.fast }); },
+      speedLabel: s.fast ? 'Back to normal speed' : 'Demo only: speed up 60 times'
+    };
+
+    out.homeTicks = this.dial(25, 'h', out);
+    out.focusTicks = this.dial(25 + (s.remaining / 60 - 25) * e - 60 * (1 - e), 'f', out);
+
+    const pieces = this.pieces || [];
+    for (let i = 0; i < 7; i++) {
+      const k = pieces[i];
+      const lying = k && k.age > 0;
+      ['d', 'e', 'r', 'g'].forEach((part) => { out['k' + i + part] = k ? k.shape[part] : 'M0 0'; });
+      out['k' + i + 'c'] = k ? k.cx + 'px ' + k.cy + 'px' : '0px 0px';
+      out['k' + i + 't'] = lying ? 'translate(' + (k.x - k.cx) + 'px, ' + (k.y - k.cy) + 'px) rotate(' + k.rot + 'deg) scale(0.7)' : 'translate(0px, 0px) rotate(0deg) scale(1)';
+      out['k' + i + 'x'] = lying ? 'transform 900ms cubic-bezier(0.5, 0, 0.9, 0.6)' : 'none';
+      out['k' + i + 'o'] = k && settled ? 1 : 0;
+    }
+    const live = this.fan(this.length || 0);
+    ['d', 'e', 'r', 'g'].forEach((part) => { out['live' + part] = live[part]; });
+    out.liveO = settled && !done && this.length > 8 ? 1 : 0;
+
+    [['A', 0.75, 66], ['B', 0.5, 126], ['C', 0.25, 170]].forEach((stone) => {
+      const k = stone[0];
+      const gone = settled && passed >= stone[1];
+      out['x' + k] = gone ? 'translateX(330px)' : 'translateX(0px)';
+      out['y' + k] = gone ? 'translateY(' + stone[2] + 'px)' : 'translateY(0px)';
+      out['r' + k] = gone ? 'rotate(540deg)' : 'rotate(0deg)';
+      out['o' + k] = gone ? 0 : 1;
+      out['tx' + k] = gone ? 'transform 1.6s cubic-bezier(0.2, 0.5, 0.6, 1), opacity 0.4s ease 1.3s' : 'transform 0.8s ease, opacity 0.8s ease';
+      out['ty' + k] = gone ? 'transform 1s cubic-bezier(0.45, -0.6, 0.8, 0.6)' : 'transform 0.8s ease';
+      out['tr' + k] = gone ? 'transform 1.6s ease-out' : 'transform 0.8s ease';
+    });
+
+    [0, 1, 2].forEach((i) => {
+      const on = m === i;
+      out['is' + i] = on;
+      out['g' + i] = on ? '1fr' : '0fr';
+      out['o' + i] = on ? 1 : 0;
+      out['v' + i] = on ? 'inherit' : 'hidden';
+      out['t' + i] = on ? 'scale(1)' : 'scale(0.94)';
+      out['b' + i] = on ? '#0a0a0a' : 'transparent';
+      out['pick' + i] = () => this.setState({ method: i, curious: false });
+    });
+    return out;
+  }
+}
+
+// ---- Connect the page to the app ----
+const app = new Component();
+let values = {};
+const bindings = [];
+document.querySelectorAll('*').forEach((el) => {
+  for (const attr of Array.from(el.attributes)) {
+    if (attr.name.startsWith('data-bind-')) bindings.push({ el, name: attr.name.slice(10), template: attr.value });
+  }
+});
+const fill = (template) => template.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, key) => values[key]);
+
+function draw() {
+  values = app.renderVals();
+  bindings.forEach((b) => {
+    const value = fill(b.template);
+    if (b.last !== value) { b.el.setAttribute(b.name, value); b.last = value; }
+  });
+  document.querySelectorAll('[data-text]').forEach((el) => { el.textContent = values[el.dataset.text]; });
+  document.querySelectorAll('[data-if]').forEach((el) => { el.style.display = values[el.dataset.if] ? 'contents' : 'none'; });
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-click]');
+  if (button) values[button.dataset.click]();
+});
+
+draw();
+app.componentDidMount();
+</script>
+</body>
+</html>
